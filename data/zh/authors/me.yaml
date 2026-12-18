@@ -1,0 +1,25 @@
+title: Quan Zhang
+name:
+  display: Quan Zhang
+role: 博士候选人 / 研究人员
+
+bio: >
+  我的研究关注野火风险与行为建模、野火驱动因素识别，以及利用遥感和生态模拟工具评估火灾事件的生态与社区影响。
+
+organizations:
+  - name: 俄克拉荷马州立大学
+    url: https://www.okstate.edu/
+
+interests:
+  - 野火风险与行为建模
+  - 野火驱动因素
+  - 火险天气与干旱
+  - 遥感与地理信息系统
+  - 生态模拟
+  - 气候变化影响
+
+social:
+  - icon: envelope
+    link: mailto:quan.zhang11@okstate.edu
+  - icon: brands/github
+    link: https://github.com/zhangquan2938

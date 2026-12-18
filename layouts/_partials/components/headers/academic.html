@@ -1,0 +1,23 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+{{ $about := site.GetPage "/experience" }}
+{{ $blog := site.GetPage "/blog" }}
+<header class="academic-header" id="site-header">
+  {{ if .IsHome }}<a class="academic-skip" href="#main">{{ if $zh }}跳到正文{{ else }}Skip to content{{ end }}</a>{{ end }}
+  <div class="academic-nav-shell">
+    <a class="academic-brand" href="{{ site.Home.RelPermalink }}">Quan Zhang</a>
+    <nav class="academic-nav" aria-label="{{ if $zh }}主导航{{ else }}Main navigation{{ end }}">
+      <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>{{ if $zh }}首页{{ else }}Home{{ end }}</a>
+      <a href="{{ $blog.RelPermalink }}" {{ if eq .Section "blog" }}aria-current="page"{{ end }}>{{ if $zh }}笔记{{ else }}Notes{{ end }}</a>
+      <a href="{{ site.Home.RelPermalink }}#research">{{ if $zh }}研究{{ else }}Research{{ end }}</a>
+      <a href="{{ $about.RelPermalink }}" {{ if eq .RelPermalink $about.RelPermalink }}aria-current="page"{{ end }}>{{ if $zh }}关于{{ else }}About{{ end }}</a>
+    </nav>
+    <div class="academic-nav-tools">
+      <button type="button" data-search-toggle title="{{ if $zh }}搜索{{ else }}Search{{ end }}" aria-label="{{ if $zh }}搜索{{ else }}Search{{ end }}">{{ partial "functions/get_icon" (dict "name" "magnifying-glass") }}</button>
+      <button type="button" class="theme-toggle" title="{{ if $zh }}切换明暗主题{{ else }}Toggle color theme{{ end }}" aria-label="{{ if $zh }}切换明暗主题{{ else }}Toggle color theme{{ end }}">{{ partial "functions/get_icon" (dict "name" "moon") }}</button>
+      {{ $translations := .Translations }}
+      {{ if not $translations }}{{ $translations = site.Home.Translations }}{{ end }}
+      {{ range $translations }}<a class="academic-language" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ if eq .Language.Lang "zh" }}中文{{ else }}English{{ end }}</a>{{ end }}
+    </div>
+  </div>
+</header>
+{{ partial "components/search-modal.html" . }}

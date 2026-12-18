@@ -1,1 +1,14 @@
+{{ $style := resources.Get "css/academic.css" | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<link rel="stylesheet" href='{{ "css/site-overrides.css?v=5" | relURL }}'>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const siteRoot = document.documentElement.dataset.hbbRelurl || '/';
+    document.querySelectorAll('a[href^="/zh/Personal_Hub/"]').forEach((link) => {
+      const href = link.getAttribute('href');
+      const suffix = href.replace(/^\/zh\/Personal_Hub\/(?:zh\/?)?/, '');
+      link.setAttribute('href', `${siteRoot}zh/${suffix}`);
+    });
+  });
+</script>
 <script async defer src="https://buttons.github.io/buttons.js"></script>

@@ -45,6 +45,15 @@ node_modules/
 pagefind/
 static/pagefind/
 
+# Local-only Obsidian previews and private source files
+/.note-source-backup/
+/.preview-build/
+/.release-preview/
+/scripts/obsidian-selection.json
+/content/zh/blog/*/ob-*/
+/content/zh/blog/literature-reading/wildfire-ml-data/
+/content/zh/blog/ai-methodology/total-commander-tab-layout/
+
 # ============================================================================
 # Operating System
 # ============================================================================

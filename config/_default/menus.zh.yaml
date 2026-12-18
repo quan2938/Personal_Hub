@@ -1,0 +1,16 @@
+# Navigation Links - Chinese
+# HugoBlox automatically localizes these links for the Chinese site.
+
+main:
+  - name: 首页
+    url: ./
+    weight: 10
+  - name: 笔记
+    url: blog/
+    weight: 20
+  - name: 研究
+    url: /zh/#home
+    weight: 30
+  - name: 关于
+    url: /zh/about/
+    weight: 40

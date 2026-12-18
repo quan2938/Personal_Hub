@@ -1,0 +1,9 @@
+{{ define "main" }}
+  {{ if .IsHome }}
+    {{ partial "academic/home.html" . }}
+  {{ else if eq .Section "blog" }}
+    {{ partial "academic/notes.html" . }}
+  {{ else }}
+    {{ partial "landing_page.html" . }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{ $zh := eq site.Language.Lang "zh" }}
+  {{ $toc := .Fragments.ToHTML 2 2 false }}
+  {{ range $from, $to := .Params.toc_labels }}
+    {{ $toc = replace $toc (printf ">%s</a>" $from) (printf ">%s</a>" ($to | htmlEscape)) }}
+  {{ end }}
+  {{ $showToc := ge (len (findRE "<li>" $toc)) 3 }}
+  <article class="note-reading">
+    <header class="note-reading-header">
+      <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+      <h1>{{ .Title }}</h1>
+      {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
+    </header>
+    {{ if $showToc }}
+      <aside class="note-reading-toc">
+        <div class="note-toc-desktop">
+          <strong>{{ if $zh }}本页目录{{ else }}On this page{{ end }}</strong>
+          {{ replace $toc `id="TableOfContents"` `id="DesktopTableOfContents"` | safeHTML }}
+        </div>
+        <details>
+          <summary>{{ if $zh }}本页目录{{ else }}On this page{{ end }}</summary>
+          {{ $toc | safeHTML }}
+        </details>
+      </aside>
+    {{ end }}
+    <div class="note-reading-body prose dark:prose-invert">{{ .Content }}</div>
+    <footer class="note-reading-footer">
+      {{ with .GetTerms "tags" }}
+        <ul aria-label="{{ if $zh }}标签{{ else }}Tags{{ end }}">
+          {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+        </ul>
+      {{ end }}
+      <a href="{{ .CurrentSection.RelPermalink }}">{{ if $zh }}返回{{ .CurrentSection.Title }}{{ else }}Back to {{ .CurrentSection.Title }}{{ end }}</a>
+    </footer>
+  </article>
+{{ end }}

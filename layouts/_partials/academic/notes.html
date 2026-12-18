@@ -1,0 +1,60 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+{{ $root := site.GetPage "/blog" }}
+{{ $samples := slice "get-started" "notebook-onboarding" "data-visualization" "project-management" "second-brain" "teach-courses" }}
+{{ $notes := slice }}
+{{ range .RegularPagesRecursive.ByDate.Reverse }}
+  {{ if not (in $samples .File.ContentBaseName) }}{{ $notes = $notes | append . }}{{ end }}
+{{ end }}
+{{ $pager := .Paginate $notes 10 }}
+<main id="main" class="academic-home academic-notebook">
+  {{ partial "academic/profile.html" . }}
+  <div class="academic-content">
+    {{ if ne .RelPermalink $root.RelPermalink }}
+      <nav class="academic-breadcrumb" aria-label="{{ if $zh }}当前位置{{ else }}Breadcrumb{{ end }}">
+        <a href="{{ $root.RelPermalink }}">{{ $root.Title }}</a>
+        {{ if ne .Parent.RelPermalink $root.RelPermalink }}<span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>{{ end }}
+        <span aria-hidden="true">/</span><span>{{ .Title }}</span>
+      </nav>
+    {{ end }}
+    <h1 class="academic-page-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="academic-page-summary">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="academic-prose">{{ . }}</div>{{ end }}
+    {{ with .Sections.ByWeight }}
+      <div class="academic-category-grid">
+        {{ range . }}
+          <article class="academic-category">
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            <p>{{ .Params.summary }}</p>
+            {{ with .Sections.ByWeight }}<ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>{{ end }}
+          </article>
+        {{ end }}
+      </div>
+    {{ end }}
+    <section class="academic-section" aria-labelledby="notebook-recent-title">
+      <h2 id="notebook-recent-title">{{ if $zh }}最新笔记{{ else }}Recent notes{{ end }}</h2>
+      {{ if $pager.Pages }}
+        <div class="academic-notes-grid">
+          {{ range $pager.Pages }}
+            <article class="academic-note">
+              <div class="academic-note-meta"><span>{{ .Parent.Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <p>{{ .Params.summary | default (.Summary | plainify | truncate 140) }}</p>
+            </article>
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="academic-empty">{{ if $zh }}笔记整理中，敬请期待。{{ else }}Notes are being prepared.{{ end }}</p>
+        {{ if and (not $zh) (eq .RelPermalink $root.RelPermalink) }}
+          {{ range .Translations }}{{ if eq .Language.Lang "zh" }}<a class="academic-text-link" href="{{ .RelPermalink }}">Browse Chinese notes <span aria-hidden="true">→</span></a>{{ end }}{{ end }}
+        {{ end }}
+      {{ end }}
+      {{ if gt $pager.TotalPages 1 }}
+        <nav class="academic-pagination" aria-label="{{ if $zh }}分页{{ else }}Pagination{{ end }}">
+          {{ with $pager.Prev }}<a href="{{ .URL }}">{{ if $zh }}上一页{{ else }}Previous{{ end }}</a>{{ end }}
+          <span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>
+          {{ with $pager.Next }}<a href="{{ .URL }}">{{ if $zh }}下一页{{ else }}Next{{ end }}</a>{{ end }}
+        </nav>
+      {{ end }}
+    </section>
+  </div>
+</main>

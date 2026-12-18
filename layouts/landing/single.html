@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{ if eq .File.ContentBaseName "experience" }}
+    {{ partial "academic/about.html" . }}
+  {{ else }}
+    {{ partial "landing_page.html" . }}
+  {{ end }}
+{{ end }}

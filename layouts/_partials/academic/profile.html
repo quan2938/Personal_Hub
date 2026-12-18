@@ -1,0 +1,14 @@
+{{ $copy := index hugo.Data.academic_home site.Language.Lang }}
+<aside class="academic-profile" aria-label="Quan Zhang">
+  <img class="academic-avatar" src="{{ "media/authors/me.jpg" | relURL }}" alt="Quan Zhang" width="180" height="180" fetchpriority="high">
+  {{ if .IsHome }}<h1>Quan Zhang</h1>{{ else }}<p class="academic-profile-name">Quan Zhang</p>{{ end }}
+  <p class="academic-role">{{ $copy.role }}</p>
+  <p class="academic-affiliation"><a href="https://www.okstate.edu/">{{ $copy.institution }}</a></p>
+  <p class="academic-discipline">{{ $copy.discipline }}</p>
+  <ul class="academic-contact">
+    <li>{{ partial "functions/get_icon" (dict "name" "map-pin") }}<span>{{ $copy.location }}</span></li>
+    <li><a href="mailto:quan.zhang11@okstate.edu">{{ partial "functions/get_icon" (dict "name" "envelope") }}<span>Email</span></a></li>
+    <li><a href="https://github.com/zhangquan2938">{{ partial "functions/get_icon" (dict "name" "brands/github") }}<span>GitHub</span></a></li>
+  </ul>
+  <p class="academic-sidebar-caption">WILDFIRE &amp; GLOBAL CHANGE</p>
+</aside>

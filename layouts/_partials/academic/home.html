@@ -1,0 +1,65 @@
+{{ $copy := index hugo.Data.academic_home site.Language.Lang }}
+{{ $blog := site.GetPage "/blog" }}
+<main id="main" class="academic-home">
+  {{ partial "academic/profile.html" . }}
+  <div class="academic-content">
+    <figure class="academic-banner">
+      <img src="{{ "media/camp-fire-landsat.jpg" | relURL }}" alt="{{ $copy.credit }}" width="1600" height="1000" fetchpriority="high">
+      <div class="academic-banner-copy"><h2>{{ $copy.banner }}</h2><p>{{ $copy.banner_subtitle }}</p></div>
+      <figcaption><a href="https://science.nasa.gov/earth/earth-observatory/camp-fire-rages-in-california-144225/">NASA Earth Observatory / Joshua Stevens</a></figcaption>
+    </figure>
+    <section class="academic-intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">{{ $copy.about }}</h2>
+      <p>{{ $copy.intro }}</p>
+      <p class="academic-muted">{{ $copy.site_intro }}</p>
+      <ul class="academic-keywords">{{ range $copy.keywords }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+    <section id="research" class="academic-section" aria-labelledby="research-title">
+      <h2 id="research-title">{{ $copy.research_title }}</h2>
+      <div class="academic-highlights">
+        <article class="academic-highlight">
+          <p class="academic-kicker">{{ $copy.project_label }} <span>JFSP GRIN</span></p>
+          <h3>{{ $copy.project_title }}</h3>
+          <p>{{ $copy.project_description }}</p>
+          <a class="academic-funding" href="https://simpler.grants.gov/opportunity/b23b99ec-46f2-4125-b886-a2de2d9a3255">Graduate Research Innovation (GRIN) Award, Joint Fire Science Program (JFSP)</a>
+        </article>
+        <article class="academic-highlight">
+          <p class="academic-kicker">{{ $copy.research_label }} <span>GREAT PLAINS</span></p>
+          <h3>{{ $copy.study_title }}</h3>
+          <p>{{ $copy.study_description }}</p>
+          <p class="academic-study-meta">{{ $copy.study_meta }}</p>
+        </article>
+      </div>
+    </section>
+    <section class="academic-focus" aria-labelledby="focus-title">
+      <h2 id="focus-title">{{ $copy.focus_title }}</h2>
+      <ul>{{ range $copy.questions }}<li>{{ . }}</li>{{ end }}</ul>
+    </section>
+    <p class="academic-signature">“All things work together for good.”</p>
+    <section id="notes" class="academic-section" aria-labelledby="notes-title">
+      <div class="academic-section-heading"><h2 id="notes-title">{{ $copy.notes_title }}</h2><a href="{{ $blog.RelPermalink }}">{{ $copy.all_notes }} <span aria-hidden="true">→</span></a></div>
+      {{/* Starter tutorials remain accessible, but are not personal research notes. */}}
+      {{ $samples := slice "get-started" "notebook-onboarding" "data-visualization" "project-management" "second-brain" "teach-courses" }}
+      {{ $notes := slice }}
+      {{ range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+        {{ if not (in $samples .File.ContentBaseName) }}{{ $notes = $notes | append . }}{{ end }}
+      {{ end }}
+      {{ if $notes }}
+        <div class="academic-notes-grid">
+          {{ range first 4 $notes }}
+          <article class="academic-note">
+            <div class="academic-note-meta"><span>{{ .Parent.Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p>{{ .Params.summary | default (.Summary | plainify | truncate 140) }}</p>
+          </article>
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="academic-muted">{{ $copy.notes_empty }} {{ range .AllTranslations }}{{ if eq .Language.Lang "zh" }}<a href="{{ (.Site.GetPage "/blog").RelPermalink }}">{{ $copy.chinese_notes }} <span aria-hidden="true">→</span></a>{{ end }}{{ end }}</p>
+      {{ end }}
+      <nav class="academic-categories" aria-label="{{ $copy.categories_title }}">
+        {{ range $blog.Sections.ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </nav>
+    </section>
+  </div>
+</main>

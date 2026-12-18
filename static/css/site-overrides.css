@@ -1,0 +1,13 @@
+#research .max-w-prose,
+#publications .max-w-prose,
+#projects .max-w-prose,
+#talks .max-w-prose {
+  max-width: min(1120px, calc(100vw - 3rem));
+}
+
+#research .prose,
+#publications .prose,
+#projects .prose,
+#talks .prose {
+  max-width: 100%;
+}

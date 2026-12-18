@@ -1,0 +1,60 @@
+en:
+  role: PhD Candidate / Researcher
+  institution: Oklahoma State University
+  discipline: Natural Resource Ecology and Management
+  location: Stillwater, Oklahoma
+  banner: Wildfire, Climate & Landscapes
+  banner_subtitle: Modeling · Satellite remote sensing · Field observations
+  about: About my research
+  intro: I study wildfire risk, climate-driven fire danger, and the effects of fire on grassland ecosystems. My work combines wildfire behavior models, satellite remote sensing, field sampling, and geospatial analysis with Python and R.
+  site_intro: This is also a working notebook, a place for paper readings, data workflows, methods, and questions taking shape during my PhD.
+  keywords: [Wildfire Modeling, Wildfire Under Climate Change, Geospatial Analysis]
+  research_title: Research highlights
+  research_label: Research
+  project_label: Current project
+  project_title: Remote Sensing-based Fuel Load Mapping for Prescribed Fire Planning in Grasslands
+  project_description: Using satellite observations and field measurements to characterize grassland fuel loads and support prescribed fire planning.
+  study_title: Wildfire danger in a changing climate
+  study_description: Investigating how changing weather and climate shape wildfire danger in the Southern Great Plains through fire behavior modeling and spatial analysis.
+  study_meta: Fire weather · Climate impacts · Modeling
+  focus_title: Current focus
+  questions:
+    - How can grassland fuel loads be mapped more reliably from remote sensing?
+    - How does warming reshape wildfire danger in the Southern Great Plains?
+    - How can models, observations, and field data support better fire-risk assessment?
+  notes_title: Recent notes
+  all_notes: All notes
+  notes_empty: My research notes are currently published primarily in Chinese.
+  chinese_notes: Browse Chinese notes
+  categories_title: Explore the notebook
+  credit: 'Camp Fire, California · Landsat 8, 2018'
+zh:
+  role: 博士候选人 / 研究人员
+  institution: 俄克拉荷马州立大学
+  discipline: 自然资源生态与管理
+  location: 美国 · 俄克拉荷马州 · Stillwater
+  banner: 野火、气候与景观
+  banner_subtitle: 数值建模 · 卫星遥感 · 野外观测
+  about: 关于我的研究
+  intro: 我关注野火风险、气候变化下的火险响应，以及火灾对草地生态系统的影响。我结合野火行为模型、卫星遥感监测、野外采样，以及 Python 和 R 的地理空间数据分析，探索野火科学问题。
+  site_intro: 这里也是我的研究笔记本，记录论文阅读、数据工作流、方法实践，以及博士阶段逐步形成的问题与思考。
+  keywords: [野火风险建模, 气候变化下的野火, 遥感与空间分析]
+  research_title: 研究重点
+  research_label: 研究方向
+  project_label: 当前项目
+  project_title: Remote Sensing-based Fuel Load Mapping for Prescribed Fire Planning in Grasslands
+  project_description: 结合卫星观测与实地采样，表征草地可燃物载量，为计划火烧规划提供支持。
+  study_title: 气候变化下的野火危险性
+  study_description: 结合野火行为模型与空间分析，研究天气和气候变化如何影响美国南部大平原的野火危险性。
+  study_meta: 火险天气 · 气候影响 · 数值建模
+  focus_title: 近期关注
+  questions:
+    - 草地可燃物载量如何被遥感有效表征？
+    - 气候变暖如何改变南部大平原的野火危险性？
+    - 如何把模型、观测和实地数据连接到更可靠的火险评估中？
+  notes_title: 最新笔记
+  all_notes: 全部笔记
+  notes_empty: 正在整理研究与阅读笔记。
+  chinese_notes: 浏览中文笔记
+  categories_title: 笔记分类
+  credit: '美国加州 Camp Fire · Landsat 8，2018'

@@ -1,0 +1,17 @@
+{{ $copy := index hugo.Data.academic_home site.Language.Lang }}
+<main id="main" class="academic-home academic-about">
+  {{ partial "academic/profile.html" . }}
+  <div class="academic-content">
+    <h1 class="academic-page-title">{{ .Title }}</h1>
+    <div class="academic-intro">{{ with site.GetPage "/authors/me" }}{{ .Content }}{{ end }}</div>
+    <ul class="academic-keywords">{{ range $copy.keywords }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ range .Params.sections }}
+      {{ if eq .block "markdown" }}
+        <section class="academic-section academic-about-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
+          <h2 id="{{ .id }}-title">{{ .content.title }}</h2>
+          <div class="academic-prose">{{ .content.text | markdownify }}</div>
+        </section>
+      {{ end }}
+    {{ end }}
+  </div>
+</main>
