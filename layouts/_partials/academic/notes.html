@@ -30,7 +30,26 @@
         {{ end }}
       </div>
     {{ end }}
-    {{ with .Params.external_links }}
+    {{ $links := .Params.external_links | default slice }}
+    {{ if eq .Path "/blog/news-observations" }}
+      {{ with hugo.Data.news_links }}
+        {{ range index . site.Language.Lang }}{{ $links = $links | append . }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if and hugo.IsDevelopment (eq .Path "/blog/news-observations") }}
+      {{ $urls := slice }}
+      {{ range $links }}{{ $urls = $urls | append .url }}{{ end }}
+      {{ with hugo.Data.obsidian_news_preview }}
+        {{ range index . site.Language.Lang }}
+          {{ $entry := . }}
+          {{ if not (in $urls $entry.url) }}
+            {{ $links = $links | append $entry }}
+            {{ $urls = $urls | append $entry.url }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $links }}
       <ul class="academic-external-links">
         {{ range sort . "date" "desc" }}
           <li>
@@ -40,7 +59,7 @@
         {{ end }}
       </ul>
     {{ end }}
-    {{ if or $pager.Pages (not .Params.external_links) }}
+    {{ if or $pager.Pages (not $links) }}
     <section class="academic-section" aria-labelledby="notebook-recent-title">
       <h2 id="notebook-recent-title">{{ if $zh }}最新笔记{{ else }}Recent notes{{ end }}</h2>
       {{ if $pager.Pages }}

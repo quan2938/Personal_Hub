@@ -49,6 +49,8 @@ static/pagefind/
 /.note-source-backup/
 /.preview-build/
 /.release-preview/
+/data/obsidian_news_preview.json
+/data/obsidian_news_preview.json.*.tmp
 /scripts/obsidian-selection.json
 /content/zh/blog/*/ob-*/
 /content/zh/blog/literature-reading/wildfire-ml-data/
