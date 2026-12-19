@@ -3,7 +3,8 @@
   "date": "2026-09-07",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "southern-great-plains-fire-weather"
 }
 
 **场景描述**：分享一篇博主最近发表的文章，部分内容公开了处理代码，推文的撰写并非按照稿件行文结构，会在方法介绍后附上方法结果，以及最后进行了一些简要总结和讨论

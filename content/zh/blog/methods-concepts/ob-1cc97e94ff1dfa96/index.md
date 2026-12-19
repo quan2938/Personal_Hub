@@ -3,7 +3,8 @@
   "date": "2026-06-19",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "counterfactual-temperature-humidity-detrending"
 }
 
 

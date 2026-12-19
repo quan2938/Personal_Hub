@@ -3,7 +3,8 @@
   "date": "2026-12-13",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "wildfire-ml-data"
 }
 
 **场景描述**：分享一篇采用数据驱动的机器学习模型预测全球野火活动的文章，该文评估了纯数据驱动的方法是否有效，并指出获取高质量数据集（尤其是燃料状态）是提高模型预测能力的关键，文章写作思路，图表等很多方面都值得学习

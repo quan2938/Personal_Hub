@@ -3,7 +3,8 @@
   "date": "2026-09-28",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "asian-atmospheric-rivers"
 }
 
 **场景描述**：分析一篇最近阅读的论文：“人为造成的气候变暖预计将使大气河流转向人口稠密的亚洲地区”，这篇推文仅关注该论文里面，对气象预测数据是怎么处理的，未来做一些“气候变化-地学反馈”的工作的时候，可以参考这篇论文里面的处理方法
