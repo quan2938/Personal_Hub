@@ -5,8 +5,3 @@ weight: 40
 aliases: [../data-introductions/]
 view: article-grid
 ---
-
-## 子目录
-
-- [气象数据处理](meteorological-data/)
-- [地理数据处理](geospatial-data/)
