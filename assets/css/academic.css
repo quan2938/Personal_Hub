@@ -140,6 +140,10 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-prose strong { font-weight: 700; color: var(--academic-ink); }
 .academic-prose a { text-decoration: underline; text-underline-offset: 3px; }
 .academic-empty { color: var(--academic-muted); padding: 22px 0; margin: 0; border-top: 1px solid var(--academic-line); }
+.academic-external-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--academic-line); }
+.academic-external-links li { padding: 16px 0; border-bottom: 1px solid var(--academic-line); overflow-wrap: anywhere; }
+.academic-external-links a { font-weight: 600; }
+.academic-external-links p { margin: 4px 0 0; color: var(--academic-muted); font-size: 14px; }
 .academic-text-link { font-size: 14px; }
 .academic-pagination { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 26px; font-size: 14px; }
 .page-body:has(> .academic-home) { margin-top: 0; margin-bottom: 0; }

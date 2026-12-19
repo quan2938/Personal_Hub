@@ -30,6 +30,17 @@
         {{ end }}
       </div>
     {{ end }}
+    {{ with .Params.external_links }}
+      <ul class="academic-external-links">
+        {{ range sort . "date" "desc" }}
+          <li>
+            <a href="{{ .url }}">{{ .title }}</a>
+            <p>{{ .source }} <span aria-hidden="true">&middot;</span> <time datetime="{{ .date }}">{{ if $zh }}{{ (time.AsTime .date).Format "2006-01-02" }}{{ else }}{{ (time.AsTime .date).Format "Jan 2, 2006" }}{{ end }}</time></p>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+    {{ if or $pager.Pages (not .Params.external_links) }}
     <section class="academic-section" aria-labelledby="notebook-recent-title">
       <h2 id="notebook-recent-title">{{ if $zh }}最新笔记{{ else }}Recent notes{{ end }}</h2>
       {{ if $pager.Pages }}
@@ -56,5 +67,6 @@
         </nav>
       {{ end }}
     </section>
+    {{ end }}
   </div>
 </main>
