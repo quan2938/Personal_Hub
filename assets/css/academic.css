@@ -21,6 +21,8 @@ body, button, input, select, textarea {
   letter-spacing: 0;
 }
 body { background: var(--academic-paper); color: var(--academic-ink); font-weight: 400; }
+html:not(.dark) body { background-color: #fafaf7; }
+html:not(.dark) :is(.academic-note, .academic-category) { background-color: #fdfdfa; }
 h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
   font-family: var(--academic-font);
   letter-spacing: 0;
@@ -241,6 +243,9 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .study-stats dd { order: 1; }
 .study-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .study-steps li { counter-increment: step; border: 1px solid var(--academic-line); border-radius: 6px; padding: 14px; }
+@media (min-width: 769px) {
+  .study-steps-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .study-steps li::before { content: counter(step); display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--academic-accent); }
 .study-steps h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .study-steps p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--academic-muted); }

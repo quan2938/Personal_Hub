@@ -9,16 +9,17 @@
       <h2 id="current-research">Doctoral Research (Ongoing)</h2>
       <div class="academic-highlights">
         <article class="academic-highlight research-card">
-          <p class="academic-kicker">Current project <span>JFSP GRIN</span></p>
-          <h3>Mapping grassland fuels for prescribed fire</h3>
+          <p class="academic-kicker">JFSP, GRIN project</p>
+          {{ $projectTitle := "Remote Sensing-based Fuel Load Mapping for Prescribed Fire Planning in Grasslands" }}
+          <h3>{{ with site.GetPage "/research/grassland-fuel-load-mapping" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ $projectTitle }}{{ end }}</h3>
           <p>{{ $copy.project_description }}</p>
-          <a href="https://simpler.grants.gov/opportunity/b23b99ec-46f2-4125-b886-a2de2d9a3255">Graduate Research Innovation (GRIN) Award, Joint Fire Science Program (JFSP)</a>
+          <p><strong>Keywords:</strong> Grasslands &middot; Fuel load &middot; Satellite remote sensing &middot; Prescribed Fire Decision Support</p>
         </article>
         <article class="academic-highlight research-card">
           <p class="academic-kicker">Agricultural and Forest Meteorology <span>2026</span></p>
           <h3>{{ with site.GetPage "/research/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">{{ else }}<a href="https://doi.org/10.1016/j.agrformet.2026.111458">{{ end }}Different meteorological drivers govern future extreme fire weather frequency and burn probability in the Southern Great Plains</a></h3>
           <p>Warming and drying primarily explained the projected rise in extreme fire weather days. Under extreme conditions, wind speed had the strongest association with changes in simulated burn probability.</p>
-          {{ with site.GetPage "/research/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">Read the research summary</a>{{ else }}{{ with site.GetPage "/blog/literature-reading/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">Read the research note</a>{{ end }}{{ end }}
+          <p><strong>Keywords:</strong> Extreme fire weather &middot; Burning index &middot; Burn probability &middot; FARSITE &middot; Southern Great Plains</p>
         </article>
       </div>
     </section>

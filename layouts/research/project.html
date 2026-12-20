@@ -1,0 +1,44 @@
+{{ define "main" }}
+  <main id="main" class="research-page research-study research-study-wide">
+    <header class="research-heading">
+      <a href="{{ .CurrentSection.RelPermalink }}">Research</a> <span class="research-meta">/ Doctoral Research</span>
+      <p class="research-meta">{{ .Params.period }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="research-authors">{{ .Params.role }}</p>
+    </header>
+
+    <section class="study-block" aria-labelledby="project-purpose">
+      <h2 id="project-purpose">Project Purpose and Objectives</h2>
+      <div class="prose dark:prose-invert" style="max-width: none">{{ .Content }}</div>
+    </section>
+
+    <section class="study-block" aria-labelledby="project-method">
+      <h2 id="project-method">Methodological Framework</h2>
+      <ol class="study-steps study-steps-three">
+        {{ range .Params.steps }}
+          <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+        {{ end }}
+      </ol>
+    </section>
+
+    <section class="study-block" aria-labelledby="project-outputs">
+      <h2 id="project-outputs">Expected Outputs</h2>
+      <p>The project aims to produce:</p>
+      <ul class="study-link-list">
+        {{ range .Params.project_outputs }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </section>
+
+    <section class="study-block" aria-labelledby="project-resources">
+      <h2 id="project-resources">Relevant Resources &amp; Contact</h2>
+      <ul class="study-link-list">
+        <li>JFSP GRIN funding opportunity: <a href="{{ .Params.award_url }}">Graduate Research Innovation (GRIN) Award on Simpler.Grants.gov</a></li>
+        <li>The project described on the JFSP website: <a href="https://www.firescience.gov/ords/prd/r/jf_jfsp/jfspublic/jfsp-research-product-search-detail?p28_jdbid=62113&amp;session=16302970187073">{{ .Title }}</a></li>
+        <li><a href="https://www.firescience.gov/">Joint Fire Science Program (JFSP) official website</a></li>
+        <li><a href="https://extension.okstate.edu/programs/fire-ecology/">Oklahoma State University Extension: Fire Ecology</a></li>
+        <li>If you're interested in machine learning modeling using satellite remote sensing and field observations, fuel monitoring, or prescribed burning, I'd be happy to exchange ideas and explore potential collaborations. Feel free to contact me at <a href="mailto:quan.zhang11@okstate.edu">quan.zhang11@okstate.edu</a>.</li>
+      </ul>
+    </section>
+    <footer class="research-section"><a href="{{ .CurrentSection.RelPermalink }}">Back to Research</a></footer>
+  </main>
+{{ end }}
