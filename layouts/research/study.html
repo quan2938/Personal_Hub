@@ -1,0 +1,65 @@
+{{ define "main" }}
+  <main id="main" class="research-page research-study research-study-wide">
+    <header class="research-heading">
+      <a href="{{ .CurrentSection.RelPermalink }}">Research</a> <span class="research-meta">/ Doctoral Research</span>
+      <p class="research-meta">{{ .Params.journal }} &middot; {{ .Date.Year }}</p>
+      <h1>{{ .Params.paper_title | default .Title }}</h1>
+      {{ with .Params.authors }}
+        <p class="research-authors">
+          {{- range $i, $author := . -}}
+            {{- if $i }}, {{ end -}}
+            {{- if eq $author $.Params.highlight_author -}}<strong>{{ $author }}</strong>{{- else -}}{{ $author }}{{- end -}}
+          {{- end -}}
+        </p>
+      {{ end }}
+      <nav class="research-paper-actions" aria-label="Paper resources">
+        <a href="{{ .Params.doi }}">Paper (DOI)</a>
+      </nav>
+    </header>
+
+    {{ with .Params.abstract }}
+    <section class="study-block" aria-labelledby="study-abstract">
+      <h2 id="study-abstract">Abstract</h2>
+      <p>{{ . }}</p>
+      {{ with $.Params.abstract_keywords }}<p><strong>Keywords:</strong> {{ . }}</p>{{ end }}
+    </section>
+    {{ end }}
+
+    {{ with .Params.findings }}
+    <section class="study-block" aria-labelledby="study-findings">
+      <h2 id="study-findings">Key Findings</h2>
+      <ul class="study-link-list">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{ with $.Params.findings_image }}
+        {{ with $.Resources.GetMatch . }}
+          <figure class="research-figure">
+            <a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" alt="Illustration accompanying the study's key findings" width="{{ .Width }}" height="{{ .Height }}"></a>
+          </figure>
+        {{ end }}
+      {{ end }}
+    </section>
+    {{ end }}
+
+    {{ with .Params.steps }}
+    <section class="study-block" aria-labelledby="study-method">
+      <h2 id="study-method">Methodological Framework</h2>
+      <ol class="study-steps">
+        {{ range . }}
+          <li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+        {{ end }}
+      </ol>
+    </section>
+    {{ end }}
+
+    <section class="study-block" aria-labelledby="study-resources">
+      <h2 id="study-resources">Relevant Resources</h2>
+      <ul class="study-link-list">
+        {{ with .Params.code_url }}<li>Code used to process the meteorological data in this study (Step 1 of the Methodological Framework): <a href="{{ . }}">{{ path.Base . }}</a></li>{{ end }}
+        {{ with .Params.note_page }}{{ with site.GetPage . }}<li>My Take on the Paper and the Story Behind It: <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+        {{ with .Params.collaboration }}<li>{{ . | markdownify }}</li>{{ end }}
+      </ul>
+    </section>
+    <footer class="research-section"><a href="{{ .CurrentSection.RelPermalink }}">Back to Research</a></footer>
+  </main>
+{{ end }}

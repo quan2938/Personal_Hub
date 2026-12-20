@@ -1,0 +1,43 @@
+{{ define "main" }}
+  {{ $copy := index hugo.Data.academic_home "en" }}
+  <main id="main" class="research-page">
+    <header class="research-heading">
+      <h1>{{ .Title }}</h1>
+      <div class="research-intro">{{ .Content }}</div>
+    </header>
+    <section class="research-section" aria-labelledby="current-research">
+      <h2 id="current-research">Doctoral Research (Ongoing)</h2>
+      <div class="academic-highlights">
+        <article class="academic-highlight research-card">
+          <p class="academic-kicker">Current project <span>JFSP GRIN</span></p>
+          <h3>Mapping grassland fuels for prescribed fire</h3>
+          <p>{{ $copy.project_description }}</p>
+          <a href="https://simpler.grants.gov/opportunity/b23b99ec-46f2-4125-b886-a2de2d9a3255">Graduate Research Innovation (GRIN) Award, Joint Fire Science Program (JFSP)</a>
+        </article>
+        <article class="academic-highlight research-card">
+          <p class="academic-kicker">Agricultural and Forest Meteorology <span>2026</span></p>
+          <h3>{{ with site.GetPage "/research/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">{{ else }}<a href="https://doi.org/10.1016/j.agrformet.2026.111458">{{ end }}Different meteorological drivers govern future extreme fire weather frequency and burn probability in the Southern Great Plains</a></h3>
+          <p>Warming and drying primarily explained the projected rise in extreme fire weather days. Under extreme conditions, wind speed had the strongest association with changes in simulated burn probability.</p>
+          {{ with site.GetPage "/research/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">Read the research summary</a>{{ else }}{{ with site.GetPage "/blog/literature-reading/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">Read the research note</a>{{ end }}{{ end }}
+        </article>
+      </div>
+    </section>
+    <section class="research-section" aria-labelledby="previous-research">
+      <h2 id="previous-research">Master's Research</h2>
+      <div class="academic-highlights">
+        <article class="academic-highlight research-card">
+          <p class="academic-kicker">Remote Sensing <span>2023</span></p>
+          <h3><a href="https://doi.org/10.3390/rs15092274">Twenty Years of Land Surface Temperature in the Yangtze River Delta</a></h3>
+          <p>Satellite observations reveal where a single long-term trend misses reversals and abrupt shifts in surface temperature.</p>
+          <a href="https://doi.org/10.3390/rs15092274">Journal article</a>
+        </article>
+        <article class="academic-highlight research-card">
+          <p class="academic-kicker">Urban Climate <span>2023</span></p>
+          <h3><a href="https://doi.org/10.1016/j.uclim.2022.101354">Effects of Wintertime Haze on the Urban Heat Island in the Yangtze River Delta</a></h3>
+          <p>WRF-Chem simulations examined how different aerosol components affected surface and air temperatures and urban heat island intensity during a winter haze episode.</p>
+          <a href="https://doi.org/10.1016/j.uclim.2022.101354">Journal article</a>
+        </article>
+      </div>
+    </section>
+  </main>
+{{ end }}
