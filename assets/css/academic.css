@@ -141,6 +141,13 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-prose p { margin: 0 0 24px; }
 .academic-prose strong { font-weight: 700; color: var(--academic-ink); }
 .academic-prose a { text-decoration: underline; text-underline-offset: 3px; }
+.academic-home.academic-about-compact { max-width: 980px; grid-template-columns: minmax(0, 1fr); }
+.academic-about-compact .academic-prose { line-height: 1.7; }
+.academic-about-compact :is(#talks, #relevant-resources) .academic-prose strong { font-weight: 600; color: inherit; }
+.academic-about-compact #honors-awards li + li { margin-top: 6px; }
+.academic-about-compact :is(#honors-awards, #relevant-resources) .academic-prose ul { list-style: disc; padding-inline-start: 1.25em; }
+.academic-about-compact .academic-prose p { margin-bottom: 16px; }
+.academic-about-compact .academic-about-section:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
 .academic-empty { color: var(--academic-muted); padding: 22px 0; margin: 0; border-top: 1px solid var(--academic-line); }
 .research-page { width: 100%; max-width: 1040px; margin: 0 auto; padding: 44px 24px 64px; line-height: 1.7; }
 .research-study { max-width: 880px; }

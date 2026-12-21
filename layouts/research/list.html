@@ -9,17 +9,23 @@
       <h2 id="current-research">Doctoral Research (Ongoing)</h2>
       <div class="academic-highlights">
         <article class="academic-highlight research-card">
-          <p class="academic-kicker">JFSP, GRIN project</p>
-          {{ $projectTitle := "Remote Sensing-based Fuel Load Mapping for Prescribed Fire Planning in Grasslands" }}
-          <h3>{{ with site.GetPage "/research/grassland-fuel-load-mapping" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ $projectTitle }}{{ end }}</h3>
-          <p>{{ $copy.project_description }}</p>
-          <p><strong>Keywords:</strong> Grasslands &middot; Fuel load &middot; Satellite remote sensing &middot; Prescribed Fire Decision Support</p>
+          <p class="academic-kicker">Manuscript submitted</p>
+          <h3>Climate Warming Drives Geographic Expansion of Fire Danger Toward Humid Regions</h3>
+          <p>Using a climate velocity framework, this study reveals that extreme wildfire danger is shifting eastward across the Southern Great Plains at 1.65 km/year (86.43&deg;), potentially increasing exposure in wildland&ndash;urban interface (WUI) areas.</p>
+          <p><strong>Keywords:</strong> Fire Danger Change Velocity; Climate Warming; Hydroclimatic Transition Zone; Wildfire Exposure; WUI Wildfire Risk</p>
         </article>
         <article class="academic-highlight research-card">
           <p class="academic-kicker">Agricultural and Forest Meteorology <span>2026</span></p>
           <h3>{{ with site.GetPage "/research/southern-great-plains-fire-weather" }}<a href="{{ .RelPermalink }}">{{ else }}<a href="https://doi.org/10.1016/j.agrformet.2026.111458">{{ end }}Different meteorological drivers govern future extreme fire weather frequency and burn probability in the Southern Great Plains</a></h3>
           <p>Warming and drying primarily explained the projected rise in extreme fire weather days. Under extreme conditions, wind speed had the strongest association with changes in simulated burn probability.</p>
           <p><strong>Keywords:</strong> Extreme fire weather &middot; Burning index &middot; Burn probability &middot; FARSITE &middot; Southern Great Plains</p>
+        </article>
+        <article class="academic-highlight research-card">
+          <p class="academic-kicker">JFSP, GRIN project</p>
+          {{ $projectTitle := "Remote Sensing-based Fuel Load Mapping for Prescribed Fire Planning in Grasslands" }}
+          <h3>{{ with site.GetPage "/research/grassland-fuel-load-mapping" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ $projectTitle }}{{ end }}</h3>
+          <p>{{ $copy.project_description }}</p>
+          <p><strong>Keywords:</strong> Grasslands &middot; Fuel load &middot; Satellite remote sensing &middot; Prescribed Fire Decision Support</p>
         </article>
       </div>
     </section>
