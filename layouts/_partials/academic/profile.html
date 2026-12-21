@@ -4,11 +4,11 @@
   {{ if .IsHome }}<h1>Quan Zhang</h1>{{ else }}<p class="academic-profile-name">Quan Zhang</p>{{ end }}
   <p class="academic-role">{{ $copy.role }}</p>
   <p class="academic-affiliation"><a href="https://www.okstate.edu/">{{ $copy.institution }}</a></p>
-  <p class="academic-discipline">{{ $copy.discipline }}</p>
+  <p class="academic-discipline">{{ if and .IsHome (eq site.Language.Lang "en") }}<a href="https://go.okstate.edu/undergraduate-academics/majors/natural-resource-ecology-and-management">{{ $copy.discipline }}</a>{{ else }}{{ $copy.discipline }}{{ end }}</p>
   <ul class="academic-contact">
     <li>{{ partial "functions/get_icon" (dict "name" "map-pin") }}<span>{{ $copy.location }}</span></li>
     <li><a href="mailto:quan.zhang11@okstate.edu">{{ partial "functions/get_icon" (dict "name" "envelope") }}<span>Email</span></a></li>
-    <li><a href="https://github.com/zhangquan2938">{{ partial "functions/get_icon" (dict "name" "brands/github") }}<span>GitHub</span></a></li>
+    <li><a href="{{ if and .IsHome (eq site.Language.Lang "en") }}https://github.com/quan2938{{ else }}https://github.com/zhangquan2938{{ end }}">{{ partial "functions/get_icon" (dict "name" "brands/github") }}<span>GitHub</span></a></li>
   </ul>
   <p class="academic-sidebar-caption">WILDFIRE &amp; GLOBAL CHANGE</p>
 </aside>

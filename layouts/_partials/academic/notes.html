@@ -6,10 +6,11 @@
   {{ if not (in $samples .File.ContentBaseName) }}{{ $notes = $notes | append . }}{{ end }}
 {{ end }}
 {{ $pager := .Paginate $notes 10 }}
-<main id="main" class="academic-home academic-notebook">
-  {{ partial "academic/profile.html" . }}
+{{ $overview := eq .RelPermalink $root.RelPermalink }}
+<main id="main" class="academic-home academic-notebook{{ if $overview }} academic-notebook-overview{{ end }}">
+  {{ if not $overview }}{{ partial "academic/profile.html" . }}{{ end }}
   <div class="academic-content">
-    {{ if ne .RelPermalink $root.RelPermalink }}
+    {{ if not $overview }}
       <nav class="academic-breadcrumb" aria-label="{{ if $zh }}当前位置{{ else }}Breadcrumb{{ end }}">
         <a href="{{ $root.RelPermalink }}">{{ $root.Title }}</a>
         {{ if ne .Parent.RelPermalink $root.RelPermalink }}<span aria-hidden="true">/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>{{ end }}

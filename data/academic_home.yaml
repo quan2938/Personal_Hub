@@ -5,10 +5,20 @@ en:
   location: Stillwater, Oklahoma
   banner: Wildfire, Climate & Landscapes
   banner_subtitle: Modeling · Satellite remote sensing · Field observations
-  about: About my research
-  intro: I study wildfire risk, climate-driven fire danger, and the effects of fire on grassland ecosystems. My work combines wildfire behavior models, satellite remote sensing, field sampling, and geospatial analysis with Python and R.
-  site_intro: This is also a working notebook, a place for paper readings, data workflows, methods, and questions taking shape during my PhD.
-  keywords: [Wildfire Modeling, Wildfire Under Climate Change, Geospatial Analysis]
+  about: About Me
+  bio:
+    - >-
+      I am a Ph.D. candidate at Oklahoma State University, where my research focuses on how climate, weather, and fuel conditions influence wildfire risk. My work integrates field measurements, fire behavior modeling, satellite remote sensing, and geospatial analysis.
+    - >-
+      My research covers several interconnected topics, including the meteorological factors underlying extreme fire weather and burn probability, the direction and velocity of shifts in extreme wildfire danger, grassland fuel mapping and the influence of fuel conditions on wildfire activity, and decision support for prescribed fire planning.
+    - >-
+      Wildfire research has also shaped how I think about the broader Earth system. Through my research, I have increasingly recognized how closely atmospheric, ecological, and hydrological processes are connected, and how interdisciplinary approaches can help us understand these interactions. This experience has deepened my understanding of Earth system processes and inspired my curiosity about broader questions in Earth science.
+    - >-
+      At the same time, advances in AI and big data are opening up new possibilities for studying the Earth system. I enjoy learning and exploring new technologies and am eager to apply them to Earth science research, continually broadening my research horizons.
+    - >-
+      Outside of research, I enjoy spending time in nature, reading, and playing badminton.
+  keywords_label: 'Personal Keywords:'
+  keywords: [Wildfire Researcher, Earth Science Explorer, Interdisciplinary Thinker, Lifelong Learner, Book Lover]
   research_title: Research highlights
   research_label: Research
   project_label: Current project

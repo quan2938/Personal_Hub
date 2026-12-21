@@ -1,6 +1,8 @@
 {{ $copy := index hugo.Data.academic_home site.Language.Lang }}
 {{ $blog := site.GetPage "/blog" }}
-<main id="main" class="academic-home">
+{{ $english := eq site.Language.Lang "en" }}
+{{ $notesLimit := cond $english 2 4 }}
+<main id="main" class="academic-home{{ if $english }} academic-front-page{{ end }}">
   {{ partial "academic/profile.html" . }}
   <div class="academic-content">
     <figure class="academic-banner">
@@ -8,12 +10,17 @@
       <div class="academic-banner-copy"><h2>{{ $copy.banner }}</h2><p>{{ $copy.banner_subtitle }}</p></div>
       <figcaption><a href="https://science.nasa.gov/earth/earth-observatory/camp-fire-rages-in-california-144225/">NASA Earth Observatory / Joshua Stevens</a></figcaption>
     </figure>
-    <section class="academic-intro" aria-labelledby="intro-title">
+    <section class="academic-intro{{ if $english }} academic-intro-compact{{ end }}" aria-labelledby="intro-title">
       <h2 id="intro-title">{{ $copy.about }}</h2>
+      {{ with $copy.bio }}
+      {{ range . }}<p>{{ . }}</p>{{ end }}
+      {{ else }}
       <p>{{ $copy.intro }}</p>
       <p class="academic-muted">{{ $copy.site_intro }}</p>
-      <ul class="academic-keywords">{{ range $copy.keywords }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+      <ul class="academic-keywords">{{ with $copy.keywords_label }}<li class="academic-keywords-label">{{ . }}</li>{{ end }}{{ range $copy.keywords }}<li>{{ . }}</li>{{ end }}</ul>
     </section>
+    {{ if not $english }}
     <section id="research" class="academic-section" aria-labelledby="research-title">
       <h2 id="research-title">{{ $copy.research_title }}</h2>
       <div class="academic-highlights">
@@ -35,6 +42,7 @@
       <h2 id="focus-title">{{ $copy.focus_title }}</h2>
       <ul>{{ range $copy.questions }}<li>{{ . }}</li>{{ end }}</ul>
     </section>
+    {{ end }}
     <p class="academic-signature">“All things work together for good.”</p>
     <section id="notes" class="academic-section" aria-labelledby="notes-title">
       <div class="academic-section-heading"><h2 id="notes-title">{{ $copy.notes_title }}</h2><a href="{{ $blog.RelPermalink }}">{{ $copy.all_notes }} <span aria-hidden="true">→</span></a></div>
@@ -46,7 +54,7 @@
       {{ end }}
       {{ if $notes }}
         <div class="academic-notes-grid">
-          {{ range first 4 $notes }}
+          {{ range first $notesLimit $notes }}
           <article class="academic-note">
             <div class="academic-note-meta"><span>{{ .Parent.Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></div>
             <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>

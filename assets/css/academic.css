@@ -42,6 +42,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-skip:focus { top: 10px; z-index: 50; }
 .academic-home { width: 100%; max-width: 1240px; margin: 0 auto; padding: 42px 28px 64px; display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 38px; font-size: 16px; line-height: 1.8; }
 .academic-home * { box-sizing: border-box; }
+.academic-home.academic-front-page { padding-top: 20px; }
 .academic-home a { color: var(--academic-accent); text-decoration: none; }
 .academic-home a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .academic-profile { align-self: start; position: sticky; top: 110px; }
@@ -56,6 +57,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-sidebar-caption { font-size: 10px; color: var(--academic-muted); border-top: 1px solid var(--academic-line); padding-top: 15px; }
 .academic-content { min-width: 0; }
 .academic-banner { position: relative; height: 252px; margin: 0 0 30px; overflow: hidden; background: #283d37; }
+.academic-front-page .academic-banner { margin-bottom: 20px; }
 .academic-banner > img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .academic-banner-copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px 30px; background: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.05)); color: white; }
 .academic-banner-copy h2 { max-width: 620px; font-size: 34px; font-weight: 700; line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
@@ -66,9 +68,11 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-home .academic-banner h2 { color: #fff; }
 .academic-intro h2, .academic-section h2 { font-size: 25px; line-height: 1.4; font-weight: 600; margin: 0 0 16px; }
 .academic-intro p { margin: 0 0 13px; }
+.academic-intro-compact > p { line-height: 1.65; }
 .academic-muted { color: var(--academic-muted); }
 .academic-keywords { display: flex; flex-wrap: wrap; padding: 0; margin: 20px 0 0; gap: 8px 20px; list-style: none; color: var(--academic-accent); font-size: 13px; font-weight: 600; }
 .academic-keywords li { border-bottom: 2px solid var(--academic-line); padding-bottom: 3px; }
+.academic-keywords .academic-keywords-label { border-bottom: 0; }
 .academic-section { margin-top: 34px; }
 .academic-highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .academic-highlight { border-top: 3px solid var(--academic-accent); border-bottom: 1px solid var(--academic-line); padding: 16px 0 20px; }
@@ -108,6 +112,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
   .academic-nav a { padding: 13px 0 11px; }
   .academic-nav-tools { grid-column: 2; grid-row: 1; }
   .academic-home { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 40px; gap: 24px; }
+  .academic-home.academic-front-page { padding-top: 14px; }
   .academic-profile { position: static; display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 18px; align-items: start; }
   .academic-avatar { width: 84px; height: 84px; grid-row: 1 / 5; margin: 0; padding: 3px; }
   .academic-profile h1, .academic-profile-name { font-size: 23px; margin: 0 0 4px; }
@@ -118,6 +123,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
   .academic-contact li:first-child { width: 100%; }
   .academic-sidebar-caption { display: none; }
   .academic-banner { height: 220px; margin-bottom: 24px; }
+  .academic-front-page .academic-banner { margin-bottom: 16px; }
   .academic-banner-copy { padding: 22px; }
   .academic-banner-copy h2 { font-size: 27px; }
   .academic-banner-copy p { font-size: 12px; }
@@ -141,7 +147,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-prose p { margin: 0 0 24px; }
 .academic-prose strong { font-weight: 700; color: var(--academic-ink); }
 .academic-prose a { text-decoration: underline; text-underline-offset: 3px; }
-.academic-home.academic-about-compact { max-width: 980px; grid-template-columns: minmax(0, 1fr); }
+.academic-home:is(.academic-about-compact, .academic-notebook-overview) { max-width: 980px; grid-template-columns: minmax(0, 1fr); }
 .academic-about-compact .academic-prose { line-height: 1.7; }
 .academic-about-compact :is(#talks, #relevant-resources) .academic-prose strong { font-weight: 600; color: inherit; }
 .academic-about-compact #honors-awards li + li { margin-top: 6px; }
