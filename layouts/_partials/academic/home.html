@@ -15,13 +15,17 @@
       <img src="{{ "media/nasa-firms-2026-08-10.png" | relURL }}" alt="{{ if $zh }}2026 年 8 月 10 日 NASA FIRMS 卫星火点图{{ else }}NASA FIRMS satellite fire detections on 10 August 2026{{ end }}" loading="lazy">
       <figcaption>Source: NASA FIRMS (Landsat, VIIRS, MODIS), 10 Aug 2026.</figcaption>
     </figure>
+    <figure class="academic-banner">
+      <img src="{{ "media/nasa-earth.png" | relURL }}" alt="{{ if $zh }}NASA 地球影像{{ else }}NASA image of Earth{{ end }}" loading="lazy">
+      <figcaption>Source: NASA Image and Video Library</figcaption>
+    </figure>
     <figure class="academic-banner academic-campus-slide">
       <img src="{{ "media/osu-ag-hall.jpg" | relURL }}" alt="OSU Ferguson College of Agriculture" width="1800" height="1013" loading="lazy">
       <figcaption>{{ if $zh }}OSU Ferguson College of Agriculture / Quan Zhang 摄{{ else }}OSU Ferguson College of Agriculture / Photo by Quan Zhang{{ end }}</figcaption>
     </figure>
     </div>
     <div class="academic-carousel-controls" hidden>
-      {{ range seq 3 }}
+      {{ range seq 4 }}
       <button type="button" data-carousel-dot aria-label="{{ if $zh }}第 {{ . }} 张图片{{ else }}Photo {{ . }}{{ end }}"></button>
       {{ end }}
     </div>
