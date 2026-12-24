@@ -1,15 +1,6 @@
-{{ $copy := index hugo.Data.academic_home site.Language.Lang }}
-{{ $compact := eq site.Language.Lang "en" }}
-<main id="main" class="academic-home academic-about{{ if $compact }} academic-about-compact{{ end }}">
-  {{ if not $compact }}{{ partial "academic/profile.html" . }}{{ end }}
+<main id="main" class="academic-home academic-about academic-about-compact">
   <div class="academic-content">
-    {{ if $compact }}
     <h1 class="sr-only">{{ .Title }}</h1>
-    {{ else }}
-    <h1 class="academic-page-title">{{ .Title }}</h1>
-    <div class="academic-intro">{{ with site.GetPage "/authors/me" }}{{ .Content }}{{ end }}</div>
-    <ul class="academic-keywords">{{ range $copy.keywords }}<li>{{ . }}</li>{{ end }}</ul>
-    {{ end }}
     {{ range .Params.sections }}
       {{ if eq .block "markdown" }}
         <section class="academic-section academic-about-section" id="{{ .id }}" aria-labelledby="{{ .id }}-title">
