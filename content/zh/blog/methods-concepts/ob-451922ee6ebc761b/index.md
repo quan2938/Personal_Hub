@@ -39,7 +39,7 @@
 ## FWI系统的组成
 气象数据的输入要求是：温度，相对湿度，风速，降水
 
-这些气象数据的输入原则上要求都是当地时间12：00的观测值，关于FWI系统的计算，这里之前整理了一份文档《22 Fire Weather Index（FWI）指数计算》
+这些气象数据的输入原则上要求都是当地时间12：00的观测值，关于FWI系统的计算，这里之前整理了一份文档[《地学方法-Fire Weather Index（FWI）指数计算》](../ob-a16978c8cd1251e7/)
 
 下图介绍了FWI系统的结构，包括气象输入，燃料水分代码，火行为指数
 ![image.png](https://01-ob-imageinbox-1316020729.cos.ap-nanjing.myqcloud.com/02-ob-CreatedInUS/20260105171537793.png)
@@ -106,7 +106,7 @@
 ![image.png](https://01-ob-imageinbox-1316020729.cos.ap-nanjing.myqcloud.com/02-ob-CreatedInUS/20260108143456326.png)
 
 ## FWI的计算
-在这个文档中，介绍了对FWI的计算《22 Fire Weather Index（FWI）指数计算》
+在这个文档中，介绍了对FWI的计算[《地学方法-Fire Weather Index（FWI）指数计算》](../ob-a16978c8cd1251e7/)
 
 重点关注FWIFunctions.py这个脚本，这个脚本介绍了三个燃料湿度编码（FFMC、DMC、DC）和三个火行为指数（ISI、BUI、FWI）的计算过程。
 ### FFMC的计算

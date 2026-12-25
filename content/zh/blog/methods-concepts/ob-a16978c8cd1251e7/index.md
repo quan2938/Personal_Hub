@@ -3,7 +3,8 @@
   "date": "2025-08-07",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "fwi-calculation"
 }
 
 **场景描述**：实验过程中可能会用到的一个指数，GitHup上有一个开源代码包，花了两天时间研究一些，还蛮简单的，可以学习一下，能多一些分析问题的角度

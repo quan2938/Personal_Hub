@@ -2,10 +2,11 @@
   "title": "Geo Methods-Calculating the Fire Weather Index (FWI)",
   "date": "2025-08-07",
   "draft": false,
-  "math": true
+  "math": true,
+  "translationKey": "fwi-calculation"
 }
 
-**Context: **An index that might be used during experiments. There is an open-source code package on GitHub. I spent two days looking into it—it's actually quite simple and worth learning, as it gives us a few more angles to analyze problems.
+**Context:** An index that might be used during experiments. There is an open-source code package on GitHub. I spent two days looking into it—it's actually quite simple and worth learning, as it gives us a few more angles to analyze problems.
 
 ---
 ## Introduction to the FWI Index
