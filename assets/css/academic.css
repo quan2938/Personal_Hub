@@ -155,6 +155,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-about-section { border-top: 1px solid var(--academic-line); padding-top: 26px; }
 .academic-prose { overflow-wrap: anywhere; font-size: 16px; line-height: 1.9; }
 .academic-prose p { margin: 0 0 24px; }
+.academic-notebook-overview:lang(zh) .academic-prose > p:first-child > em:only-child { font-size: 0.9375em; }
 .academic-prose strong { font-weight: 700; color: var(--academic-ink); }
 .academic-prose a { text-decoration: underline; text-underline-offset: 3px; }
 .academic-home:is(.academic-about-compact, .academic-notebook-overview) { max-width: 980px; grid-template-columns: minmax(0, 1fr); }

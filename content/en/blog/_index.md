@@ -1,6 +1,5 @@
 ---
-title: Notes
-summary: AI and meta-skills, methods and concepts, literature reading, data resources, news and observations, and life discoveries.
+title: Blog
 type: landing
 
 sections:
@@ -47,3 +46,7 @@ sections:
       view: article-grid
       columns: 2
 ---
+
+*"All things work together for good."*
+
+A space to share what I learn, discover, and think about along the way, from exploring new technologies and research methods to reading papers and reflecting on everyday life.

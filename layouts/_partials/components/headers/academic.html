@@ -7,7 +7,7 @@
     <a class="academic-brand" href="{{ site.Home.RelPermalink }}">Quan Zhang</a>
     <nav class="academic-nav" aria-label="{{ if $zh }}主导航{{ else }}Main navigation{{ end }}">
       <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>{{ if $zh }}首页{{ else }}Home{{ end }}</a>
-      <a href="{{ $blog.RelPermalink }}" {{ if eq .Section "blog" }}aria-current="page"{{ end }}>{{ if $zh }}笔记{{ else }}Notes{{ end }}</a>
+      <a href="{{ $blog.RelPermalink }}" {{ if eq .Section "blog" }}aria-current="page"{{ end }}>{{ $blog.Title }}</a>
       {{ with site.GetPage "/research" }}
         <a href="{{ .RelPermalink }}" {{ if eq $.Section "research" }}aria-current="{{ if eq $.RelPermalink .RelPermalink }}page{{ else }}true{{ end }}"{{ end }}>{{ if $zh }}研究{{ else }}Research{{ end }}</a>
       {{ else }}

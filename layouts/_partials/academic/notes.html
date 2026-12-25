@@ -62,7 +62,7 @@
     {{ end }}
     {{ if or $pager.Pages (not $links) }}
     <section class="academic-section" aria-labelledby="notebook-recent-title">
-      <h2 id="notebook-recent-title">{{ if $zh }}最新笔记{{ else }}Recent notes{{ end }}</h2>
+      <h2 id="notebook-recent-title">{{ (index hugo.Data.academic_home site.Language.Lang).notes_title }}</h2>
       {{ if $pager.Pages }}
         <div class="academic-notes-grid">
           {{ range $pager.Pages }}

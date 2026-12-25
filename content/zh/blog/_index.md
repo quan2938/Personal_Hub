@@ -1,6 +1,5 @@
 ---
-title: 笔记
-summary: AI与元技能、方法与概念、文献与资料、数据与资源、资讯与观察、半岛铁盒。
+title: 博客
 type: landing
 
 sections:
@@ -29,7 +28,7 @@ sections:
   - block: collection
     id: recent-notes
     content:
-      title: 最新笔记
+      title: 最新博客
       subtitle: ''
       text: ''
       count: 12
@@ -47,3 +46,7 @@ sections:
       view: article-grid
       columns: 2
 ---
+
+*“还记得三四年前，有一个学生来买我的书，从衣袋里掏出钱来放在我手里，那钱上还带着体温。这体温便烙印了我的心，至今要写文字时，还常使我怕毒害了这类的青年，迟疑不敢下笔。”*
+
+记录一些科研与生活中的所见、所学、所思，包括技术探索、科研方法、文献阅读，以及偶尔的生活随笔
