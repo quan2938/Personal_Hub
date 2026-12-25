@@ -3,7 +3,8 @@
   "date": "2026-11-19",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "total-commander-tab-layout"
 }
 
 **场景描述**：Total Commander(TC)是一款功能极其强大的文件管理器，主要用于替代 Windows 系统自带的“文件资源管理器"，日常文件管理中，常常需要在几个项目之间来回切换，写论文要打开稿件和图表文件夹，跑数据时候要打开数据文件夹和输出文件夹。每次切换都要在层层文件夹里重新点开，既耗时又容易打断思路。本文介绍如何把每个项目需要的文件夹组合保存成一套面板布局，之后只需点一个按钮即可快速切换

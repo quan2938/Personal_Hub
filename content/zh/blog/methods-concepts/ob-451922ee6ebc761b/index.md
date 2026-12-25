@@ -3,7 +3,8 @@
   "date": "2026-01-05",
   "draft": false,
   "math": true,
-  "obsidian_published": true
+  "obsidian_published": true,
+  "translationKey": "fwi-introduction"
 }
 
 
