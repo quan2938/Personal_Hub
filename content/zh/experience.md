@@ -14,9 +14,15 @@ sections:
       title: 发表论文
       subtitle: ''
       text: |-
-        Yang, H., Yang, J., Ochsner, T. E., **Zhang, Q.**, Jiao, X., Fang, S., et al. (2026). Increasing irrigation water requirements across croplands in the Contiguous United States throughout the 21st century. *Agricultural Water Management, 323*, 110044. https://doi.org/10.1016/j.agwat.2025.110044
+        **Zhang, Q.**, Yang, J., Fang, S., Desjardins, A., Yang, H., Jiao, X., & Zou, C. (2026). Different meteorological drivers govern future extreme fire weather frequency and burn probability in the Southern Great Plains. *Agricultural and Forest Meteorology*, 111458. https://doi.org/10.1016/j.agrformet.2026.111458
 
         Yang, J., Ochsner, T., Krueger, E., Fang, S., **Zhang, Q.**, Jiao, X., et al. (2026). Wildfire Danger Assessment and Forecast Through Fire Spread Simulations. *International Journal of Wildland Fire*, WF25278. https://doi.org/10.1071/WF25278
+
+        Desjardins, A., Yang, J., Jiao, X., **Zhang, Q.**, DeSantis, R., Sutherland, R., & Fuhlendorf, S. (2026). Model-based assessment of prescribed burning frequency to mitigate wildfire risks in tallgrass prairie. *Fire Ecology, 22*, 125. https://doi.org/10.1186/s42408-026-00538-9
+
+        Fang, S., Yang, J., Jiao, X., Zou, C. B., Desjardins, A., Yang, H., **Zhang, Q.**, & Hernandez, A. (2026). Satellite-based analysis of hourly progression and driving factors of large U.S. wildfires. *International Journal of Applied Earth Observation and Geoinformation, 149*, 105288. https://doi.org/10.1016/j.jag.2026.105288
+
+        Yang, H., Yang, J., Ochsner, T. E., **Zhang, Q.**, Jiao, X., Fang, S., et al. (2026). Increasing irrigation water requirements across croplands in the Contiguous United States throughout the 21st century. *Agricultural Water Management, 323*, 110044. https://doi.org/10.1016/j.agwat.2025.110044
 
         Fang, S., Yang, J., Zou, C. B., Krueger, E. S., Ochsner, T. E., & **Zhang, Q.** (2025). Wildfire danger under changing climates in the southern Great Plains throughout the 21st century. *Ecological Indicators, 170*, 112994. https://doi.org/10.1016/j.ecolind.2024.112994
 
@@ -36,6 +42,12 @@ sections:
       title: 学术报告
       subtitle: ''
       text: |-
+        **Different meteorological drivers govern future extreme fire weather frequency and burn probability in the Southern Great Plains**\
+        海报展示，美国地球物理学会（AGU）2026 年年会，美国加利福尼亚州旧金山，2026 年 12 月。
+
+        **Mapping Annual Grassland Biomass with Sentinel-2 Reveals Climate Impact on Fuel and Wildfire in Oklahoma**\
+        展示，俄克拉荷马大学 OU GIS Day，美国俄克拉荷马州诺曼，2026 年 12 月。
+
         **Temporal Patterns of Post-Fire Recovery of Grassland Aboveground Biomass Based on Satellite Remote Sensing Data**  
         海报展示，AGU25 Annual Meeting，美国路易斯安那州新奥尔良，2025 年 12 月。
 
