@@ -3,4 +3,4 @@ title: Research
 draft: false
 ---
 
-I study how fuels, weather, and climate shape wildfire danger in grasslands. My work combines satellite observations, field measurements, and fire behavior modeling. Earlier work on land surface temperature examined how environmental changes unfold across landscapes and over time.
+Here are some of the research projects I've worked on or am currently pursuing, along with related blog posts, publications, and resources. If any of these topics interest you, I'd be happy to exchange ideas and explore potential collaborations!
