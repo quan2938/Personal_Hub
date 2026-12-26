@@ -8,7 +8,6 @@
 {{ $pager := .Paginate $notes 10 }}
 {{ $overview := eq .RelPermalink $root.RelPermalink }}
 <main id="main" class="academic-home academic-notebook{{ if $overview }} academic-notebook-overview{{ end }}">
-  {{ if not $overview }}{{ partial "academic/profile.html" . }}{{ end }}
   <div class="academic-content">
     {{ if not $overview }}
       <nav class="academic-breadcrumb" aria-label="{{ if $zh }}当前位置{{ else }}Breadcrumb{{ end }}">

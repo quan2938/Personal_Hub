@@ -158,7 +158,7 @@ h1, h2, h3, h4, h5, h6, .academic-header, .academic-home, .prose {
 .academic-notebook-overview:lang(zh) .academic-prose > p:first-child > em:only-child { font-size: 0.9375em; }
 .academic-prose strong { font-weight: 700; color: var(--academic-ink); }
 .academic-prose a { text-decoration: underline; text-underline-offset: 3px; }
-.academic-home:is(.academic-about-compact, .academic-notebook-overview) { max-width: 980px; grid-template-columns: minmax(0, 1fr); }
+.academic-home:is(.academic-about-compact, .academic-notebook) { max-width: 980px; grid-template-columns: minmax(0, 1fr); }
 .academic-about-compact .academic-prose { line-height: 1.7; }
 .academic-about-compact :is(#talks, #relevant-resources) .academic-prose strong { font-weight: 600; color: inherit; }
 .academic-about-compact #honors-awards li + li { margin-top: 6px; }
